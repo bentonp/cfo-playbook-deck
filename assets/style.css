@@ -1,0 +1,1167 @@
+/* ============================================================
+   CFO Playbook Findings — Editorial Deck
+   ------------------------------------------------------------
+   Direction: finance trade-publication editorial. Restrained.
+   Confident type. One accent (cyan). Dark blue carries the weight.
+   Generous breathing room AROUND focal content — not at edges.
+
+   Brand: Altus Nova
+     cyan       #03bcf9   — single accent, used like a rule mark
+     dark blue  #414772   — primary type color
+     Oswald     display
+     Roboto     body
+   ============================================================ */
+
+@font-face {
+  font-family: "Oswald";
+  src: url("fonts/Oswald.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Palette */
+  --c-accent:     #03bcf9;
+  --c-accent-deep:#0096cc;
+  --c-ink:        #2b2f4f;   /* darker than brand #414772 for stronger contrast */
+  --c-ink-soft:   #414772;
+  --c-body:       #2b2f4f;   /* body text reads as ink, not grey */
+  --c-body-soft:  #4f5470;
+  --c-muted:      #6b7080;
+  --c-rule:       #d8dce6;
+  --c-fill:       #f5f6fa;
+  --c-fill-warm:  #fbfbf8;
+  --c-white:      #ffffff;
+  --c-paper:      #fcfcfd;
+
+  /* Type */
+  --font-display: "Oswald", sans-serif;
+  --font-body:    "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+
+  /* Type scale — confident, readable on projector and print */
+  --t-cover:      80px;   /* cover h1 */
+  --t-hero:       56px;   /* big stat */
+  --t-h1:         40px;   /* large stat / numbers */
+  --t-h2:         34px;   /* slide title */
+  --t-h3:         24px;   /* tile/card title, callout */
+  --t-lead:       18px;   /* killer line / lead paragraph */
+  --t-body:       16px;   /* body text */
+  --t-meta:       13px;   /* kicker labels, captions */
+  --t-foot:       11px;   /* footer */
+
+  /* Spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-14: 56px;
+  --s-16: 64px;
+
+  /* Slide geometry */
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --slide-pad-x: 72px;
+  --slide-pad-top: 56px;
+  --slide-pad-bottom: 48px;
+  --content-h: calc(var(--slide-h) - var(--slide-pad-top) - var(--slide-pad-bottom));
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  color: var(--c-body);
+  background: #1f2235;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Deck container ---------- */
+.deck {
+  width: 100vw;
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+/* ---------- Slide canvas ---------- */
+.slide {
+  position: relative;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  margin: var(--s-6) auto;
+  padding: var(--slide-pad-top) var(--slide-pad-x) var(--slide-pad-bottom);
+  background: var(--c-paper);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  box-shadow: 0 24px 48px -12px rgba(0,0,0,0.45);
+  overflow: hidden;
+  transform-origin: top center;
+}
+@media (max-width: 1336px) {
+  .slide {
+    transform: scale(calc((100vw - 48px) / 1280));
+    margin-bottom: calc(720px * ((100vw - 48px) / 1280) - 720px + 24px);
+  }
+}
+
+/* ============================================================
+   EDITORIAL SIGNATURE — kicker rule above slide titles
+   A 56px cyan bar above every slide title. Reads like a
+   section marker in a print magazine.
+   ============================================================ */
+.kicker-rule {
+  width: 56px;
+  height: 3px;
+  background: var(--c-accent);
+  margin-bottom: var(--s-4);
+}
+.kicker-label {
+  font-family: var(--font-body);
+  font-size: var(--t-meta);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  margin-bottom: var(--s-2);
+}
+
+/* ---------- Slide titles (uniform) ---------- */
+.slide > h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h2);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--c-ink);
+  margin: 0;
+}
+.slide > .subtitle {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--t-lead);
+  color: var(--c-body-soft);
+  margin-top: var(--s-3);
+  max-width: 880px;
+  line-height: 1.45;
+}
+
+/* ---------- Footer (uniform) ---------- */
+.footer {
+  position: absolute;
+  bottom: var(--slide-pad-bottom);
+  left: var(--slide-pad-x);
+  right: var(--slide-pad-x);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--t-foot);
+  color: var(--c-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -16px; left: 0; right: 0;
+  height: 1px;
+  background: var(--c-rule);
+}
+
+/* ============================================================
+   SLIDE 1 — COVER
+   Full-bleed dark canvas with editorial composition. No 60/40
+   white split. Logos pinned bottom-right, label/date bottom-left.
+   Title left-aligned with cyan kicker.
+   ============================================================ */
+.slide.cover {
+  background: #1f2746;
+  background-image:
+    radial-gradient(ellipse at 85% 15%, rgba(3,188,249,0.10), transparent 50%),
+    radial-gradient(ellipse at 5% 95%, rgba(255,255,255,0.04), transparent 50%);
+  color: var(--c-white);
+  padding: 96px var(--slide-pad-x) 56px;
+}
+.slide.cover .kicker-rule {
+  background: var(--c-accent);
+  margin-bottom: var(--s-5);
+}
+.slide.cover .kicker-label {
+  color: var(--c-accent);
+  margin: 0;
+}
+.slide.cover h1 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--t-cover);
+  color: var(--c-white);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin: var(--s-2) 0 0;
+  max-width: 1000px;
+}
+.slide.cover .sub-1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  color: var(--c-accent);
+  margin-top: var(--s-6);
+  letter-spacing: -0.01em;
+  max-width: 900px;
+}
+.slide.cover .sub-2 {
+  font-family: var(--font-body);
+  font-size: var(--t-lead);
+  color: rgba(255,255,255,0.78);
+  margin-top: var(--s-5);
+  max-width: 780px;
+  line-height: 1.5;
+}
+.slide.cover .survey-link {
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  color: var(--c-accent);
+  margin-top: var(--s-10);
+  letter-spacing: 0.01em;
+  border-top: 1px solid rgba(3,188,249,0.3);
+  padding-top: var(--s-5);
+  display: inline-block;
+}
+.slide.cover .footer-block {
+  position: absolute;
+  bottom: 56px;
+  left: var(--slide-pad-x);
+  right: var(--slide-pad-x);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.slide.cover .meta-text {
+  font-family: var(--font-body);
+  color: rgba(255,255,255,0.6);
+  font-size: var(--t-meta);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.slide.cover .logos {
+  position: absolute;
+  left: var(--slide-pad-x);
+  bottom: 130px;
+  display: flex;
+  gap: var(--s-8);
+  align-items: center;
+  padding: var(--s-5) var(--s-7);
+  background: rgba(255,255,255,0.97);
+  border-radius: 6px;
+}
+.slide.cover .logos img { height: 80px; width: auto; }
+
+/* ============================================================
+   SLIDE 2 — WHO RESPONDED (3 pies + callouts)
+   Each block is a coupled unit. Equal sized. Bold stat below pie.
+   Fills the canvas vertically.
+   ============================================================ */
+.profile-blocks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-12);
+  margin-top: var(--s-10);
+  align-items: center;
+  height: calc(var(--content-h) - 120px);
+}
+.profile-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--s-5);
+}
+.profile-block .chart {
+  width: 100%;
+  max-width: 360px;
+  height: 360px;
+  object-fit: contain;
+}
+.profile-block .callout {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: calc(var(--t-h2) * 0.64);  /* compounded -20%/-20% per user 2026-05-13 */
+  color: var(--c-ink);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  max-width: 340px;
+}
+
+/* ============================================================
+   SLIDE 3 — FOUR PLAYS FRAMING (2x2 tiles)
+   Tiles fill the content area. Large numbered hero per tile.
+   ============================================================ */
+.play-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+  /* Subtract title/subtitle/footer/margins so the 2x2 grid stays inside the slide. */
+  height: calc(var(--content-h) - 180px);
+}
+.play-tile {
+  position: relative;
+  background: var(--c-fill);
+  padding: var(--s-4) var(--s-5) var(--s-4) 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.play-tile::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--c-accent);
+}
+.play-tile .play-num {
+  position: absolute;
+  left: var(--s-4);
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--c-accent);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+.play-tile-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h3);
+  color: var(--c-ink);
+  margin-bottom: var(--s-3);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+.play-tile-body {
+  font-size: var(--t-body);
+  color: var(--c-body);
+  line-height: 1.4;
+}
+
+/* ============================================================
+   SLIDE 4 — TL;DR (4 stat cards 2x2)
+   Mirrors slide 3 visual weight. Stat numbers are the heroes.
+   ============================================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: var(--s-4);
+  margin-top: var(--s-8);
+  height: calc(var(--content-h) - 100px - 56px); /* leave room for bottom-line */
+}
+.stat-card {
+  position: relative;
+  background: var(--c-fill);
+  padding: var(--s-5) var(--s-6) var(--s-5) var(--s-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--c-accent);
+}
+.stat-card .play-label {
+  font-family: var(--font-body);
+  font-size: var(--t-meta);
+  font-weight: 700;
+  color: var(--c-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--s-3);
+}
+.stat-card .row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: var(--s-5);
+  align-items: start;
+}
+.stat-card .stat {
+  font-family: var(--font-display);
+  font-size: var(--t-hero);
+  font-weight: 400;
+  color: var(--c-accent);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.stat-card .stat-headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h3);
+  color: var(--c-ink);
+  line-height: 1.2;
+  margin-top: 4px;
+  letter-spacing: -0.005em;
+}
+.stat-card .stat-body {
+  font-size: var(--t-body);
+  color: var(--c-body);
+  line-height: 1.55;
+  margin-top: var(--s-3);
+}
+.bottom-line {
+  position: absolute;
+  bottom: calc(var(--slide-pad-bottom) + 28px);
+  left: var(--slide-pad-x);
+  right: var(--slide-pad-x);
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--t-lead);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--c-ink);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-rule);
+  line-height: 1.4;
+}
+
+/* ============================================================
+   SLIDE 5 — MATURITY CHART + METHODOLOGY
+   Chart on top filling 50%. Methodology as editorial sidebar
+   panel directly below, framed and titled.
+   ============================================================ */
+.chart-row.solo {
+  display: block;
+  margin-top: var(--s-5);
+}
+.chart-row.solo .chart {
+  width: 100%;
+  max-width: 1136px;       /* ~20% bigger than 1100px wasn't visible — chart container drove sizing; bumped width + height */
+  max-height: 420px;
+  height: 420px;
+  display: block;
+  margin: 0 auto;
+}
+
+.methodology {
+  margin-top: var(--s-4);
+  background: var(--c-white);
+  border: 1px solid var(--c-rule);
+  border-top: 3px solid var(--c-accent);
+  padding: var(--s-3) var(--s-4);
+}
+.methodology .meth-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-body);
+  color: var(--c-ink);
+  margin-bottom: var(--s-2);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.methodology .meth-rows { display: flex; flex-direction: column; gap: 6px; }
+.methodology .meth-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: var(--s-3);
+  font-size: 11px;
+  line-height: 1.4;
+  align-items: baseline;
+}
+.methodology .meth-play {
+  color: var(--c-ink);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.methodology .meth-buckets { color: var(--c-body); }
+.methodology .meth-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  margin-right: 3px;
+  border-radius: 2px;
+}
+.methodology .meth-tag.tag-found { background: var(--c-ink-soft); color: var(--c-white); }
+.methodology .meth-tag.tag-dev   { background: #d8dceb; color: var(--c-ink); }
+.methodology .meth-tag.tag-op    { background: var(--c-accent); color: var(--c-white); }
+.methodology .meth-tag:not(:first-child) { margin-left: 8px; }
+.methodology th {
+  color: var(--c-muted);
+  font-weight: 700;
+  border-bottom: 1px solid var(--c-rule);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding-bottom: var(--s-3);
+}
+.methodology td:first-child {
+  color: var(--c-ink);
+  font-weight: 600;
+  white-space: nowrap;
+  padding-right: var(--s-6);
+}
+.methodology tr td { border-bottom: 1px solid var(--c-rule); }
+.methodology tr:last-child td { border-bottom: none; }
+.methodology th {
+  color: var(--c-muted);
+  font-weight: 700;
+  border-bottom: 1px solid var(--c-rule);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: 6px;
+}
+.methodology td:first-child {
+  color: var(--c-ink);
+  font-weight: 600;
+  white-space: nowrap;
+  padding-right: var(--s-4);
+}
+.methodology tr td { border-bottom: 1px solid var(--c-rule); }
+.methodology tr:last-child td { border-bottom: none; }
+.methodology .meth-note {
+  margin-top: var(--s-2);
+  font-size: 10px;
+  color: var(--c-muted);
+  font-style: italic;
+}
+
+/* ============================================================
+   SLIDE 5b — METHODOLOGY (full-slide reference)
+   2x2 grid of play cards, each card has 3 bucket panels.
+   ============================================================ */
+.methodology-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  /* Auto-size rows so longer cards (e.g. Play 1 has long Likert options)
+     aren't clipped by a fixed equal-row height. */
+  grid-auto-rows: auto;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+}
+.meth-card {
+  background: var(--c-white);
+  border: 1px solid var(--c-rule);
+  padding: var(--s-3) var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+.meth-card-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-3);
+  align-items: center;
+  padding-bottom: var(--s-2);
+  margin-bottom: var(--s-2);
+  border-bottom: 1px solid var(--c-rule);
+}
+.meth-card-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h3);
+  color: var(--c-ink);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+.meth-card-question {
+  font-size: var(--t-meta);
+  color: var(--c-body);
+  font-style: italic;
+  line-height: 1.3;
+}
+.meth-qref {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--c-ink);
+  margin-right: 4px;
+}
+.meth-bucket {
+  display: grid;
+  grid-template-columns: 138px 1fr;
+  gap: var(--s-3);
+  align-items: baseline;
+}
+.meth-bucket-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 2px;
+  text-align: center;
+  align-self: start;
+  white-space: nowrap;
+}
+.meth-bucket-found { background: var(--c-ink-soft); color: var(--c-white); }
+.meth-bucket-dev   { background: #d8dceb; color: var(--c-ink); }
+.meth-bucket-op    { background: var(--c-accent); color: var(--c-white); }
+.meth-bucket-items {
+  font-size: calc(var(--t-body) - 2px);
+  color: var(--c-body);
+  line-height: 1.35;
+}
+.meth-source-note {
+  margin-top: var(--s-2);
+  font-size: var(--t-meta);
+  color: var(--c-muted);
+  font-style: italic;
+}
+
+/* ============================================================
+   APPENDIX — Maturity by company size
+   ============================================================ */
+.slide.appendix-slide .appendix-eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--c-accent);
+  font-weight: 600;
+  margin-bottom: var(--s-2);
+  margin-top: var(--s-2);
+}
+.slide.appendix-slide .appendix-chart-fullwidth {
+  margin-top: var(--s-4);
+  height: calc(var(--content-h) - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slide.appendix-slide .appendix-chart-fullwidth .chart {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.slide.appendix-slide .appendix-continued {
+  position: absolute;
+  bottom: 84px;
+  right: var(--slide-pad-x);
+  font-family: var(--font-body);
+  font-size: var(--t-meta);
+  color: var(--c-muted);
+  font-style: italic;
+}
+.slide.appendix-slide .appendix-backref {
+  font-family: var(--font-body);
+  font-size: var(--t-meta);
+  color: var(--c-muted);
+  font-style: italic;
+  margin-top: var(--s-2);
+  margin-bottom: var(--s-4);
+}
+.slide.appendix-slide .appendix-takeaway-fullwidth {
+  margin-top: var(--s-4);
+  max-width: 1080px;
+}
+.slide.appendix-slide .appendix-takeaway-title {
+  font-family: var(--font-display);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--c-muted);
+  font-weight: 600;
+  margin-bottom: var(--s-4);
+}
+.slide.appendix-slide .appendix-takeaway-list {
+  margin: 0;
+  padding-left: var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--c-ink);
+}
+.slide.appendix-slide .appendix-takeaway-list li::marker {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--c-accent);
+  font-size: 1.1em;
+}
+
+/* ============================================================
+   INSIGHTS FOLLOWUP (notes-mode only)
+   Full-slide dump of off-canvas insights for the preceding slide.
+   Hidden in audience view; revealed when body.presenter-view is on
+   (URL has ?notes=1).
+   ============================================================ */
+.slide.insights-followup {
+  display: none;
+  background: #eef0f6;  /* visibly grayer than --c-paper so 'b' slides read as notes */
+}
+body.presenter-view .slide.insights-followup {
+  display: block;
+}
+.slide.insights-followup .insights-followup-eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--c-accent);
+  font-weight: 600;
+  margin-bottom: var(--s-2);
+  margin-top: var(--s-2);
+}
+.slide.insights-followup h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h1);
+  color: var(--c-ink);
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--s-6) 0;
+}
+.slide.insights-followup .insights-followup-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 1fr;
+  gap: var(--s-6);
+  height: calc(var(--content-h) - 120px);
+  overflow: hidden;
+}
+.slide.insights-followup .insights-followup-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.slide.insights-followup .insights-followup-coltitle {
+  font-family: var(--font-display);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--c-muted);
+  font-weight: 600;
+  margin-bottom: var(--s-3);
+}
+.slide.insights-followup .insights-followup-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  font-size: calc(var(--t-body) - 1px);
+  line-height: 1.4;
+  color: var(--c-ink);
+}
+.slide.insights-followup .insights-followup-list li {
+  padding-left: var(--s-3);
+  border-left: 3px solid var(--c-accent);
+}
+.slide.insights-followup .insights-followup-list li strong {
+  color: var(--c-ink);
+  font-weight: 600;
+}
+.slide.insights-followup .data-bindings {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(var(--t-body) - 2px);
+}
+.slide.insights-followup .data-bindings th {
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-muted);
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--c-rule);
+}
+.slide.insights-followup .data-bindings td {
+  padding: 6px;
+  border-bottom: 1px solid var(--c-rule);
+  vertical-align: top;
+  line-height: 1.35;
+}
+.slide.insights-followup .data-bindings .db-where {
+  font-weight: 500;
+  color: var(--c-ink);
+  white-space: normal;
+  width: 32%;
+}
+.slide.insights-followup .data-bindings .db-value {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  color: var(--c-accent);
+  font-weight: 700;
+  white-space: normal;
+  width: 22%;
+}
+.slide.insights-followup .data-bindings .db-source {
+  color: var(--c-body);
+  font-size: calc(var(--t-body) - 3px);
+}
+
+/* ---------- Empty-state placeholder ---------- */
+.slide.insights-followup .insights-followup-empty {
+  font-size: calc(var(--t-body) - 1px);
+  color: var(--c-muted);
+  font-style: italic;
+  padding: var(--s-3) 0;
+}
+
+/* ---------- Curator notes (3rd column) ---------- */
+.slide.insights-followup .curator-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--c-rule);
+  padding: var(--s-3) var(--s-4);
+}
+.slide.insights-followup .curator-coltitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.curator-edit-btn {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  background: transparent;
+  border: 1px solid var(--c-accent);
+  padding: 3px 10px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.curator-edit-btn:hover {
+  background: var(--c-accent);
+  color: var(--c-white);
+}
+.slide.insights-followup .curator-col .curator-display {
+  margin-top: var(--s-3);
+  overflow-y: auto;
+  flex: 1;
+  font-size: calc(var(--t-body) - 1px);
+  line-height: 1.5;
+  color: var(--c-ink);
+}
+.curator-line {
+  margin-bottom: 4px;
+  white-space: pre-wrap;
+}
+.curator-line:empty {
+  height: 0.6em;
+}
+.curator-empty {
+  font-style: italic;
+  color: var(--c-muted);
+  font-size: calc(var(--t-body) - 2px);
+}
+.curator-editor {
+  margin-top: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  flex: 1;
+  min-height: 0;
+}
+/* `display: flex` overrides the HTML `hidden` attribute by default. Re-assert it. */
+.curator-editor[hidden],
+.curator-display[hidden] { display: none; }
+.curator-textarea {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  font-family: var(--font-body);
+  font-size: calc(var(--t-body) - 1px);
+  line-height: 1.5;
+  color: var(--c-ink);
+  background: var(--c-white);
+  border: 1px solid var(--c-rule);
+  padding: var(--s-3);
+  outline: none;
+  box-sizing: border-box;
+}
+.curator-textarea:focus {
+  border-color: var(--c-accent);
+}
+.curator-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s-2);
+}
+.curator-btn {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.curator-btn-cancel {
+  color: var(--c-muted);
+  background: transparent;
+  border-color: var(--c-rule);
+}
+.curator-btn-cancel:hover {
+  color: var(--c-ink);
+  border-color: var(--c-muted);
+}
+.curator-btn-save {
+  color: var(--c-white);
+  background: var(--c-accent);
+}
+.curator-btn-save:hover {
+  background: var(--c-accent-deep);
+}
+.curator-btn-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.curator-status {
+  font-size: 10px;
+  font-style: italic;
+  color: var(--c-muted);
+  min-height: 1em;
+}
+
+/* ============================================================
+   PLAY SLIDES (6-9) — Play header + two chart columns
+   Each column = chart + callout paragraph. Coupled unit.
+   ============================================================ */
+.play-header {
+  position: relative;
+}
+.play-header .tag {
+  font-family: var(--font-body);
+  font-size: var(--t-meta);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  letter-spacing: 0.16em;
+  margin-bottom: var(--s-2);
+}
+.play-header h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h2);
+  color: var(--c-ink);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.play-header .killer {
+  margin-top: var(--s-4);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--t-lead);
+  color: var(--c-body);
+  line-height: 1.5;
+  max-width: 1000px;
+}
+.play-header::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: var(--c-accent);
+  margin-bottom: var(--s-4);
+}
+
+.play-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-10);
+  margin-top: var(--s-8);
+  height: calc(var(--content-h) - 180px);
+}
+.play-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+/* Fixed height (not max-height) so charts of different aspect ratios reserve the
+   same vertical space — callouts in the two columns then start at the same Y. */
+.play-column .chart {
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  object-position: top left;
+  display: block;
+}
+.play-column .chart-callout {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--t-lead);
+  font-weight: 500;
+  color: var(--c-ink);
+  line-height: 1.5;
+  max-width: 100%;
+}
+.challenge-subtitle {
+  font-size: var(--t-body);
+  color: var(--c-body);
+  background: var(--c-fill);
+  padding: var(--s-3) var(--s-4);
+  margin-top: var(--s-4);
+  border-left: 3px solid var(--c-accent);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   SLIDE 10 — 5th play (chart + themes panel)
+   ============================================================ */
+.chart-row {
+  display: grid;
+  gap: var(--s-10);
+  margin-top: var(--s-8);
+  height: calc(var(--content-h) - 100px - 80px);
+}
+.chart-row.two-col { grid-template-columns: 1fr 1fr; }
+.chart-row.left-heavy { grid-template-columns: 1.1fr 1fr; }
+.chart-row .chart { width: 100%; height: auto; max-height: 360px; object-fit: contain; }
+
+.aside-panel {
+  background: var(--c-fill);
+  padding: var(--s-6) var(--s-6);
+  border-left: 3px solid var(--c-accent);
+  font-size: var(--t-body);
+  color: var(--c-body);
+  align-self: stretch;
+}
+.aside-panel .panel-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h3);
+  color: var(--c-ink);
+  margin-bottom: var(--s-4);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+.aside-panel ul { margin: 0; padding-left: var(--s-5); }
+.aside-panel li {
+  margin-bottom: var(--s-3);
+  line-height: 1.55;
+  color: var(--c-body);
+}
+
+/* ============================================================
+   TAKEAWAY — bottom band, consistent placement
+   ============================================================ */
+.takeaway {
+  position: absolute;
+  bottom: calc(var(--slide-pad-bottom) + 28px);
+  left: var(--slide-pad-x);
+  right: var(--slide-pad-x);
+  font-family: var(--font-body);
+  font-size: var(--t-lead);
+  font-weight: 500;
+  color: var(--c-ink);
+  line-height: 1.45;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-rule);
+}
+.takeaway.regular { font-weight: 400; }
+
+/* ============================================================
+   LEGACY ASIDE INSIGHTS — superseded by .slide.insights-followup
+   (full-slide approach). Kept hidden in BOTH views so any stragglers
+   from old _insights.html.j2 includes don't double up.
+   ============================================================ */
+aside.insights { display: none !important; }
+body.presenter-view aside.insights {
+  display: none !important;
+  position: absolute;
+  bottom: 80px;
+  left: var(--slide-pad-x);
+  right: var(--slide-pad-x);
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 5;
+  font-size: var(--t-meta);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(2px);
+  padding: var(--s-4);
+  border-left: 2px solid var(--c-rule);
+}
+.insights .insights-title {
+  font-family: var(--font-body);
+  font-size: var(--t-foot);
+  font-weight: 700;
+  color: var(--c-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--s-2);
+}
+.insights ul { margin: 0; padding-left: var(--s-4); }
+.insights li { margin-bottom: var(--s-2); line-height: 1.55; color: var(--c-body); }
+
+body.presenter-view .slide {
+  outline: 2px dashed var(--c-accent);
+  outline-offset: -2px;
+}
+body.presenter-view::after {
+  content: "PRESENTER VIEW";
+  position: fixed;
+  top: 8px; left: 8px;
+  background: var(--c-accent);
+  color: white;
+  font-size: var(--t-foot);
+  font-weight: 700;
+  padding: var(--s-1) var(--s-3);
+  z-index: 200;
+  letter-spacing: 0.16em;
+  border-radius: 2px;
+}
+
+/* ---------- Slide counter pill ---------- */
+.slide-counter {
+  position: fixed;
+  bottom: var(--s-4);
+  right: var(--s-4);
+  background: rgba(0,0,0,0.55);
+  color: white;
+  font-size: var(--t-meta);
+  padding: var(--s-1) var(--s-3);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* ---------- Print ---------- */
+@media print {
+  body { background: white; }
+  .deck { height: auto; overflow: visible; scroll-snap-type: none; }
+  .slide {
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+    transform: none !important;
+  }
+  .slide-counter { display: none; }
+  @page { size: 1280px 720px; margin: 0; }
+}

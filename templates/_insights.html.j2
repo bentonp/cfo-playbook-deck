@@ -1,0 +1,11 @@
+{# Off-canvas insights — hidden in audience view, visible with ?notes=1 #}
+{% if slide.insights %}
+<aside class="insights" data-presenter-only>
+  <div class="insights-title">Off-canvas insights · slide {{ page_num }}</div>
+  <ul>
+    {% for item in slide.insights %}
+    <li>{{ item | safe }}</li>
+    {% endfor %}
+  </ul>
+</aside>
+{% endif %}

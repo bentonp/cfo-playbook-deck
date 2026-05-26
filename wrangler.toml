@@ -1,0 +1,12 @@
+name = "cfo-playbook-deck"
+compatibility_date = "2026-05-15"
+pages_build_output_dir = "dist"
+
+# KV binding (NOTES) gets written here by `python -m pipeline.deploy --bootstrap`.
+# Keep this file committed once the id is set so subsequent deploys don't need
+# to recreate the namespace.
+
+# --- managed by deploy.py: KV binding for NOTES ---
+[[kv_namespaces]]
+binding = "NOTES"
+id = "d50b84cb8a1740dca04b91bd47efcce5"

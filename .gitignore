@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Build artifacts (regenerated each run)
+out/
+dist/
+.wrangler/
+
+# Respondent PII — never commit. Pull xlsx exports from the live Google Sheet
+# (see README + HANDOFF-TO-ALTUS-NOVA.md for the Sheet URL and access details).
+# data.py autodiscovers xlsx files in `data/` (repo convention) or `../` (vault legacy).
+data/
+*.xlsx
+survey-results/cfo-survey-results-*.xlsx
+survey-results/_archive/
+
+# Curator-notes review content — stays local. KV is the production source of
+# truth; backups can be committed manually if a particular snapshot needs to
+# live in version control, but the default is to keep them out.
+_notes-backups/
+pipeline/curator-notes.json
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Session notes — internal Benton scratchpad
+_session-notes/

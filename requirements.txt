@@ -1,0 +1,7 @@
+# Pipeline dependencies. Install with: pip install -r requirements.txt
+# Screenshot tests additionally need: playwright install chromium
+
+openpyxl>=3.1
+Jinja2>=3.1
+matplotlib>=3.10
+playwright>=1.59

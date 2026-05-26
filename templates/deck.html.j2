@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CFO Playbook — Survey Findings</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="deck">
+
+{% for slide in slides %}
+  {# page_num is the display number (e.g. "3" or "3b"); total is content-slide
+     count so both views share the same denominator. #}
+  {%- set page_num = slide.display_number or loop.index -%}
+  {%- set total = total_content or (slides | length) -%}
+
+  {# ----- COVER ----- #}
+  {% if slide.kind == "cover" %}
+  <section class="slide cover">
+    <div class="kicker-rule"></div>
+    <div class="kicker-label">Altus Nova × Blue Yeti</div>
+    <h1>{{ slide.title }}</h1>
+    <div class="sub-1">{{ slide.subtitle }}</div>
+    <div class="sub-2">{{ slide.tagline }}</div>
+    {% if slide.survey_link %}<div class="survey-link">{{ slide.survey_link }}</div>{% endif %}
+    <div class="logos">
+      <img src="../assets/logos/altus-nova-logo.jpeg" alt="Altus Nova">
+      <img src="../assets/logos/blueyeti-logo.png" alt="Blue Yeti">
+    </div>
+    <div class="footer-block">
+      <div class="meta-text">{{ slide.date_text }}</div>
+    </div>
+  </section>
+
+  {# ----- WHO RESPONDED (Slide 2) ----- #}
+  {# Each profile-block is one unit: pie + callout constructed together in       #}
+  {# charts.py from the same Counter. HTML comments expose the raw numbers so    #}
+  {# any mismatch between pie and callout is auditable from view-source.         #}
+  {% elif slide.kind == "profile" %}
+  <section class="slide">
+    <div class="kicker-rule"></div>
+    <h2>{{ slide.h2 }}</h2>
+    {% if slide.subtitle %}<div class="subtitle">{{ slide.subtitle }}</div>{% endif %}
+    <div class="profile-blocks">
+      {% for blk in slide.profile_blocks %}
+      <div class="profile-block">
+        <!-- DATA: {{ blk.title }} pie · "{{ blk.callout }}" · {{ blk.value_used }}/{{ blk.value_total }} from {{ blk.data_source }} -->
+        <img class="chart" src="../{{ blk.pie | relpath }}" alt="{{ blk.title }}">
+        <div class="callout">{{ blk.callout }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {# Caveat removed from on-slide display per user 2026-05-13. Preserved in #}
+    {# HTML data comments + off-canvas insights for auditability.             #}
+    <!-- DATA: ownership response rate — {{ slide.caveat }} -->
+    {% include "_insights.html.j2" %}
+    {% include "_footer.html.j2" %}
+  </section>
+
+  {# ----- WHAT THE SURVEY ASKED (Slide 3 — Four Plays framing) ----- #}
+  {% elif slide.kind == "survey-framing" %}
+  <section class="slide">
+    <div class="kicker-rule"></div>
+    <h2>{{ slide.h2 }}</h2>
+    {% if slide.subtitle %}<div class="subtitle">{{ slide.subtitle }}</div>{% endif %}
+    <div class="play-grid">
+      {% for p in slide.plays %}
+      <div class="play-tile">
+        <div class="play-num">{{ p.num }}</div>
+        <div class="play-tile-title">{{ p.title }}</div>
+        <div class="play-tile-body">{{ p.body }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% include "_insights.html.j2" %}
+    {% include "_footer.html.j2" %}
+  </section>
+
+  {# ----- WHAT THE DATA SAYS (Slide 4 — TL;DR cards) ----- #}
+  {% elif slide.kind == "tldr" %}
+  <section class="slide">
+    <div class="kicker-rule"></div>
+    <h2>{{ slide.h2 }}</h2>
+    {% if slide.subtitle %}<div class="subtitle">{{ slide.subtitle }}</div>{% endif %}
+    <div class="card-grid">
+      {% for c in slide.cards %}
+      <!-- DATA: TL;DR card · {{ c.play }} · stat="{{ c.stat }}" · headline="{{ c.headline }}" -->
+      <div class="stat-card">
+        <div class="play-label">{{ c.play }}</div>
+        <div class="row">
+          <div class="stat">{{ c.stat }}</div>
+          <div>
+            <div class="stat-headline">{{ c.headline }}</div>
+            <div class="stat-body">{{ c.body }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if slide.bottom_line %}<div class="bottom-line">{{ slide.bottom_line }}</div>{% endif %}
+    {% include "_insights.html.j2" %}
+    {% include "_footer.html.j2" %}
+  </section>
+
+  {# ----- MATURITY (Slide 5 — Jason flagged) ----- #}
+  {% elif slide.kind == "maturity" %}
+  <section class="slide">
+    <div class="kicker-rule"></div>
+    <h2>{{ slide.h2 }}</h2>
+    {% if slide.subtitle %}<div class="subtitle">{{ slide.subtitle }}</div>{% endif %}
+    <div class="chart-row solo">
+      <img class="chart" src="../{{ slide.chart | relpath }}" alt="Maturity across plays">
+    </div>
+    {% if slide.takeaway %}<div class="takeaway">{{ slide.takeaway }}</div>{% endif %}
+    {% if slide.methodology %}
+    <div class="methodology">
+      <div class="meth-title">{{ slide.methodology.title }}</div>
+      <div class="meth-rows">
+        {% for play, lagg, mid, lead in slide.methodology.rows %}
+        <div class="meth-row">
+          <span class="meth-play">{{ play }}</span>
+          <span class="meth-buckets">
+            <span class="meth-tag tag-found">{{ slide.methodology.buckets[0] }}</span>
+            {{ lagg | join(" · ") }}
+            <span class="meth-tag tag-dev">{{ slide.methodology.buckets[1] }}</span>
+            {{ mid | join(" · ") }}
+            <span class="meth-tag tag-op">{{ slide.methodology.buckets[2] }}</span>
+            {{ lead | join(" · ") }}
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% include "_insights.html.j2" %}
+    {% include "_footer.html.j2" %}
+  </section>
+
+  {# ----- METHODOLOGY (Slide 5b — dedicated reference) ----- #}
+  {% elif slide.kind == "methodology" %}
+  <section class="slide">
+    <div class="kicker-rule"></div>
+    <h2>{{ slide.h2 }}</h2>
+    <div class="subtitle">{{ slide.subtitle }}</div>
+    <div class="methodology-grid">
+      {% for play, lagg, mid, lead, qref, question in slide.rows %}
+      <div class="meth-card">
+        <div class="meth-card-header">
+          <div class="meth-card-title">{{ play }}</div>
+          {% if question %}
+          <div class="meth-card-question"><span class="meth-qref">{{ qref }}</span> {{ question }}</div>
+          {% endif %}
+        </div>
+        <div class="meth-bucket">
+          <div class="meth-bucket-label meth-bucket-found">{{ slide.buckets[0] }}</div>
+          <div class="meth-bucket-items">{{ lagg | join("; ") }}</div>
+        </div>
+        <div class="meth-bucket">
+          <div class="meth-bucket-label meth-bucket-dev">{{ slide.buckets[1] }}</div>
+          <div class="meth-bucket-items">{{ mid | join("; ") }}</div>
+        </div>
+        <div class="meth-bucket">
+          <div class="meth-bucket-label meth-bucket-op">{{ slide.buckets[2] }}</div>
+          <div class="meth-bucket-items">{{ lead | join("; ") }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="meth-source-note">{{ slide.note }}</div>
+    {% include "_insights.html.j2" %}
+    {% include "_footer.html.j2" %}
+  </section>
+
+  {# ----- PLAY SLIDES (6 — 9) ----- #}
+  {# Each column = chart + callout, coupled together. Same pattern as           #}
+  {# profile_blocks on slide 2. Chart and its supporting paragraph live as one. #}
+  {% elif slide.kind == "play" %}
+  <section class="slide">
+    <div class="play-header">
+      <div class="tag">{{ slide.tag }}</div>
+      <h2>{{ slide.h2 }}</h2>
+      <div class="killer">{{ slide.killer }}</div>
+    </div>
+    <div class="play-columns">
+      {% for col in slide.chart_columns %}
+      <div class="play-column">
+        <!-- DATA: chart "{{ col.alt }}" · callout "{{ col.callout }}" · source: {{ col.src | relpath }} -->
+        <img class="chart" src="../{{ col.src | relpath }}" alt="{{ col.alt }}">
+        <p class="chart-callout">{{ col.callout }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% if slide.challenge_subtitle %}
+    <div class="challenge-subtitle">{{ slide.challenge_subtitle }}</div>
+    {% endif %}
+    {% include "_insights.html.j2" %}
+    {% include "_footer.html.j2" %}
+  </section>
+
+  {# ----- INSIGHTS FOLLOWUP (notes-mode only) ----- #}
+  {# 3-col layout: off-canvas insights | data bindings | curator notes (editable). #}
+  {# Curator notes load at view-time via JS from curator-notes.json, so edits are  #}
+  {# instant — no re-render needed. The edit server (pipeline/serve.py) handles    #}
+  {# the POST that writes the JSON back to disk.                                   #}
+  {% elif slide.kind == "insights-followup" %}
+  <section class="slide insights-followup">
+    <div class="kicker-rule"></div>
+    <div class="insights-followup-eyebrow">Editor notes · {{ slide.source_label }}</div>
+    <div class="insights-followup-grid">
+      <div class="insights-followup-col">
+        <div class="insights-followup-coltitle">Off-canvas insights</div>
+        {% if slide.insights %}
+        <ul class="insights-followup-list">
+          {% for item in slide.insights %}
+          <li>{{ item | safe }}</li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <div class="insights-followup-empty">No off-canvas insights for this slide.</div>
+        {% endif %}
+      </div>
+      <div class="insights-followup-col">
+        <div class="insights-followup-coltitle">Data bindings · how each callout is calculated</div>
+        {% if slide.data_bindings %}
+        <table class="data-bindings">
+          <thead><tr><th>Where</th><th>Value</th><th>Source</th></tr></thead>
+          <tbody>
+            {% for where, value, source in slide.data_bindings %}
+            <tr>
+              <td class="db-where">{{ where }}</td>
+              <td class="db-value">{{ value }}</td>
+              <td class="db-source">{{ source }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="insights-followup-empty">No data bindings for this slide.</div>
+        {% endif %}
+      </div>
+      <div class="insights-followup-col curator-col" data-note-key="{{ slide.note_key }}">
+        <div class="insights-followup-coltitle curator-coltitle">
+          <span>Durable insights</span>
+          <button type="button" class="curator-edit-btn" data-action="edit">Edit</button>
+        </div>
+        <div class="curator-display" data-role="display">
+          <div class="curator-empty">No notes yet. Click Edit to add.</div>
+        </div>
+        <div class="curator-editor" data-role="editor" hidden>
+          <textarea class="curator-textarea" rows="14" placeholder="- Add a bullet&#10;- Press Enter for new lines"></textarea>
+          <div class="curator-actions">
+            <button type="button" class="curator-btn curator-btn-cancel" data-action="cancel">Cancel</button>
+            <button type="button" class="curator-btn curator-btn-save" data-action="save">Save</button>
+          </div>
+          <div class="curator-status" data-role="status"></div>
+        </div>
+      </div>
+    </div>
+    {% include "_footer.html.j2" %}
+  </section>
+
+  {# ----- APPENDIX · Maturity by company size — chart slide ----- #}
+  {% elif slide.kind == "appendix-maturity-size-chart" %}
+  <section class="slide appendix-slide appendix-slide-chart">
+    <div class="kicker-rule"></div>
+    <div class="appendix-eyebrow">Appendix</div>
+    <h2>{{ slide.h2 }}</h2>
+    <div class="subtitle">{{ slide.subtitle }}</div>
+    <div class="appendix-chart-fullwidth">
+      <!-- DATA: 4x mini stacked bars, SMALL vs LARGE per play. Source: {{ slide.chart | relpath }} -->
+      <img class="chart" src="../{{ slide.chart | relpath }}" alt="Maturity by company size">
+    </div>
+    {% if slide.continued_label %}
+    <div class="appendix-continued">{{ slide.continued_label }}</div>
+    {% endif %}
+    {% include "_insights.html.j2" %}
+    {% include "_footer.html.j2" %}
+  </section>
+
+  {# ----- APPENDIX · Maturity by company size — takeaways slide ----- #}
+  {% elif slide.kind == "appendix-maturity-size-takeaways" %}
+  <section class="slide appendix-slide appendix-slide-takeaways">
+    <div class="kicker-rule"></div>
+    <div class="appendix-eyebrow">Appendix · continued</div>
+    <h2>{{ slide.h2 }}</h2>
+    <div class="subtitle">{{ slide.subtitle }}</div>
+    {% if slide.back_ref %}
+    <div class="appendix-backref">{{ slide.back_ref }}</div>
+    {% endif %}
+    <div class="appendix-takeaway-fullwidth">
+      <div class="appendix-takeaway-title">What the data says</div>
+      <ol class="appendix-takeaway-list">
+        {% for line in slide.takeaway_lines %}
+        <li>{{ line }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% include "_insights.html.j2" %}
+    {% include "_footer.html.j2" %}
+  </section>
+
+  {# ----- 5TH PLAY (Slide 10) ----- #}
+  {% elif slide.kind == "fifth-play" %}
+  <section class="slide">
+    <div class="kicker-rule"></div>
+    <h2>{{ slide.h2 }}</h2>
+    <div class="subtitle">{{ slide.subtitle }}</div>
+    <div class="play-columns">
+      <div class="play-column">
+        <!-- DATA: 5th play chart · callout "{{ slide.chart_callout }}" · source: {{ slide.chart | relpath }} -->
+        <img class="chart" src="../{{ slide.chart | relpath }}" alt="5th play">
+        <p class="chart-callout">{{ slide.chart_callout }}</p>
+      </div>
+      <div class="play-column">
+        <div class="aside-panel">
+          <div class="panel-title">{{ slide.themes_title }}</div>
+          <ul>
+            {% for t in slide.themes %}<li>{{ t }}</li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% include "_insights.html.j2" %}
+    {% include "_footer.html.j2" %}
+  </section>
+  {% endif %}
+
+{% endfor %}
+
+</div>
+
+<div class="slide-counter">1 / {{ total_content }}</div>
+
+<script src="../assets/nav.js"></script>
+<script src="../assets/curator-notes.js"></script>
+<script>
+  if (new URLSearchParams(location.search).has("notes")) {
+    document.body.classList.add("presenter-view");
+  }
+</script>
+</body>
+</html>
